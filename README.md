@@ -17,8 +17,21 @@ Document understanding aims to perform question answering and information extrac
 </p>
 
 ## Dataset
-- The dataset annotations have been uploaded. 
-- The images with intermediate visual supervision, and the code will be released in November 2026.
+The Doc-CoB training dataset covers the following tasks:
+
+| Task | Image Files (Hugging Face) |
+| :--- |---:|
+| Box Recognition | `Recognition-images-*.parquet` |
+| Box Reasoning | `Reasoning-images-*.parquet` |
+| Doc-CoB (S1: Key Box Selection) |  `s1-images-*.parquet` |
+| Doc-CoB (S2: Focused Answering) |  `s2-images-*.parquet` |
+
+The dataset is released in two parts:
+
+- **Annotations:** The JSON annotation files are available in the [annotations](./annotations) directory of this repository.
+- **Images:** The corresponding images with intermediate visual supervision are available on [Hugging Face](https://huggingface.co/datasets/yemo71/Doc-CoB/tree/main).
+
+Please download the image files from Hugging Face and use them together with the corresponding JSON annotations in this repository.
 
 ## Code
 
