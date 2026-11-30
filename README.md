@@ -35,6 +35,47 @@ Please download the image files from Hugging Face and use them together with the
 
 ## Code
 
+Doc-CoB uses two model calls. In **S1 (Key Box Selection)**, the model receives a question and a document page with numbered candidate boxes. In **S2 (Focused Answering)**, the model receives the question and the full page with the selected regions highlighted, then generates a short answer.
+
+#### Prepare model inputs for training
+
+Run the following commands:
+
+```bash
+python -m pip install -r requirements.txt
+mkdir -p outputs
+
+python prepare_s1.py annotations/doc_cob_s1.json outputs/s1_inputs.jsonl
+python prepare_s2.py annotations/doc_cob_s2.json outputs/s2_inputs.jsonl
+```
+
+#### Generate S2 inputs from your own S1 predictions
+
+To use the boxes selected by your model, start with a `documents.jsonl` file containing one record per page and question. Each record needs four fields:
+
+| Field | Description |
+| --- | --- |
+| `messages` | A user message containing the original question. |
+| `images` | A list containing the path to the original page image. |
+| `s1_image` | Path to the same page with numbered candidate boxes. |
+| `new_total_boxes` | Candidate rectangles in original page pixels, in `[left, top, right, bottom]` order. The first rectangle corresponds to `<id>1</id>`. |
+
+Prepare the S1 inputs:
+
+```bash
+mkdir -p outputs
+python prepare_s1.py documents.jsonl outputs/s1_inputs.jsonl
+```
+
+Run your model on each record. Append its reply to `messages`, for example `{"role": "assistant", "content": "<id>2</id>"}`, and save the records to `outputs/s1_predictions.jsonl`. Then run:
+
+```bash
+python parse_s1.py documents.jsonl outputs/s1_predictions.jsonl outputs/selected.jsonl
+python prepare_s2.py outputs/selected.jsonl outputs/s2_inputs.jsonl
+```
+
+`parse_s1.py` matches each prediction to its numbered page and question. `prepare_s2.py` draws the selected boxes on the original page and saves the highlighted images in `outputs/images/`. Pass the resulting `messages` and `images` from `outputs/s2_inputs.jsonl` to your model for the final answer.
+
 ## Citation
 If you are interested in our paper, please cite:
 
