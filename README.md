@@ -21,8 +21,8 @@ The Doc-CoB training dataset covers the following tasks:
 
 | Task | Image Files (Hugging Face) |
 | :--- |---:|
-| Box Recognition | `Recognition-images-*.parquet` |
-| Box Reasoning | `Reasoning-images-*.parquet` |
+| Box Recognition | `recognition-images-*.parquet` |
+| Box Reasoning | `reasoning-images-*.parquet` |
 | Doc-CoB (S1: Key Box Selection) |  `s1-images-*.parquet` |
 | Doc-CoB (S2: Focused Answering) |  `s2-images-*.parquet` |
 
