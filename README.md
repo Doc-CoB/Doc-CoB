@@ -4,7 +4,7 @@
   <a href="https://github.com/Doc-CoB/Doc-CoB">
     <img src="https://img.shields.io/badge/GitHub-Code-black?logo=github"></a>
 <a href="https://arxiv.org/abs/2505.18603"><img src="https://img.shields.io/badge/arXiv-2505.18603-b31b1b?logo=arxiv&logoColor=white"></a>
-  <a href="https://huggingface.co/datasets/yemo71/Doc-CoB"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Dataset-yellow"></a>
+  <a href="https://huggingface.co/datasets/Doc-CoB/Doc-CoB"><img src="https://img.shields.io/badge/🤗%20Hugging%20Face-Dataset-yellow"></a>
 </p>
 
 Codes and Data for Paper:
@@ -29,7 +29,7 @@ The Doc-CoB training dataset covers the following tasks:
 The dataset is released in two parts:
 
 - **Annotations:** The JSON annotation files are available in the [annotations](./annotations) directory of this repository.
-- **Images:** The corresponding images with intermediate visual supervision are available on [Hugging Face](https://huggingface.co/datasets/yemo71/Doc-CoB/tree/main).
+- **Images:** The corresponding images with intermediate visual supervision are available on [Hugging Face](https://huggingface.co/datasets/Doc-CoB/Doc-CoB/tree/main).
 
 Please download the image files from Hugging Face and use them together with the corresponding JSON annotations in this repository.
 
