@@ -19,12 +19,12 @@ Document understanding aims to perform question answering and information extrac
 ## Dataset
 The Doc-CoB training dataset covers the following tasks:
 
-| Task | Image Files (Hugging Face) |
-| :--- |---:|
-| Box Recognition | `recognition-images-*.parquet` |
-| Box Reasoning | `reasoning-images-*.parquet` |
-| Doc-CoB (S1: Key Box Selection) |  `s1-images-*.parquet` |
-| Doc-CoB (S2: Focused Answering) |  `s2-images-*.parquet` |
+| Task | Annotation File (Github) |Image Files (Hugging Face) |
+| :--- |---:|---:|
+| Box Recognition | `annotations/box_recognition.json` |`s1-images-*.parquet` |
+| Box Reasoning | `annotations/box_reasoning.json` |`s1-images-*.parquet` |
+| Doc-CoB (S1: Key Box Selection) | `annotations/doc_cob_s1.json` | `s1-images-*.parquet` |
+| Doc-CoB (S2: Focused Answering) | `annotations/doc_cob_s2.json` | `s2-images-*.parquet` |
 
 The dataset is released in two parts:
 
