@@ -11,20 +11,22 @@ Codes and Data for Paper:
 **Doc-CoB: Enhancing Document Understanding with Visual Chain-of-Boxes Reasoning**
 
 ## Introduction
-Document understanding aims to perform question answering and information extraction over document images, where the visual content is highly information-dense and most queries rely on only a few relevant layout regions. However, existing methods either adopt a one-pass strategy that implicitly assumes all layouts are equally important, or focus excessively on small regions at the cost of losing critical layout information. To address these limitations, we introduce Doc-CoB (Chain-of-Boxes), a simple-yet-effective framework that integrates coarse-to-fine layout-aware visual reasoning into visual reasoning models. Instead of directly zooming into small regions, Doc-CoB progressively focuses on query-relevant layouts while preserving global document information. Specifically, it first selects key layout boxes and then focuses on them for further understanding with visual prompting. To support this paradigm, we introduce two reasoning tasks for box recognition and box reasoning, with an automatic pipeline that constructs 249k training samples with intermediate visual supervision. Experiments on seven benchmarks with four popular models show that Doc-CoB significantly improves performance, demonstrating its effectiveness and wide applicability.
+Document understanding aims to perform question answering and information extraction over document images, where the visual content is highly information-dense and most queries rely on only a few relevant layout regions. However, existing methods either adopt a one-pass strategy that implicitly assumes all layouts are equally important, or focus excessively on small regions at the cost of losing critical layout information. To address these limitations, we introduce Doc-CoB (Chain-of-Boxes), a simple-yet-effective framework that integrates coarse-to-fine layout-aware visual reasoning into multimodal large language models. Instead of directly zooming into small regions, Doc-CoB progressively focuses on query-relevant layouts while preserving global document information. Specifically, it first selects key layout boxes and then focuses on them for further understanding with visual prompting. To support this paradigm, we introduce two reasoning tasks for box recognition and box reasoning, with an automatic pipeline that constructs 249k training samples with intermediate visual supervision. Experiments on seven benchmarks with four popular models show that Doc-CoB significantly improves performance, demonstrating its effectiveness and wide applicability.
 <p align="center">
   <img src="./framework.jpg" width="100%">
 </p>
 
 ## Dataset
+The Doc-CoB training dataset is built upon several widely used document understanding datasets: [DocVQA](https://site.docvqa.org/datasets/docvqa), [DUDE](https://github.com/duchallenge-team/dude), [DeepForm](https://github.com/project-deepform/deepform), [FUNSD](https://guillaumejaume.github.io/FUNSD/), [SROIE](https://rrc.cvc.uab.es/?ch=13), [VRDU-Ad-Buy](https://github.com/google-research-datasets/vrdu), [VRDU-Registration-Form](https://github.com/google-research-datasets/vrdu).
+
 The Doc-CoB training dataset covers the following tasks:
 
-| Task | Annotation File (Github) |Image Files (Hugging Face) |
-| :--- |---:|---:|
-| Box Recognition | `annotations/box_recognition.json` |`s1-images-*.parquet` |
-| Box Reasoning | `annotations/box_reasoning.json` |`s1-images-*.parquet` |
-| Doc-CoB (S1: Key Box Selection) | `annotations/doc_cob_s1.json` | `s1-images-*.parquet` |
-| Doc-CoB (S2: Focused Answering) | `annotations/doc_cob_s2.json` | `s2-images-*.parquet` |
+| Task | Annotation File (Github) |Image Files (Hugging Face) | # Samples |
+| :--- |---:|---:|---:|
+| Box Recognition | `annotations/box_recognition.json` |`s1-images-*.parquet` |88,634|
+| Box Reasoning | `annotations/box_reasoning.json` |`s1-images-*.parquet` | |
+| Doc-CoB (S1: Key Box Selection) | `annotations/doc_cob_s1.json` | `s1-images-*.parquet` |61,528|
+| Doc-CoB (S2: Focused Answering) | `annotations/doc_cob_s2.json` | `s2-images-*.parquet` |58,629|
 
 The dataset is released in two parts:
 
