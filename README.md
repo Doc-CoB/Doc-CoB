@@ -17,7 +17,7 @@ Document understanding aims to perform question answering and information extrac
 </p>
 
 ## Dataset
-The Doc-CoB training dataset is built upon several widely used document understanding datasets: [DocVQA](https://site.docvqa.org/datasets/docvqa), [DUDE](https://github.com/duchallenge-team/dude), [DeepForm](https://github.com/project-deepform/deepform), [FUNSD](https://guillaumejaume.github.io/FUNSD/), [SROIE](https://rrc.cvc.uab.es/?ch=13), [VRDU-Ad-Buy](https://github.com/google-research-datasets/vrdu), [VRDU-Registration-Form](https://github.com/google-research-datasets/vrdu).
+The Doc-CoB training dataset is built upon several widely used document understanding datasets: [DocVQA](https://site.docvqa.org/datasets/docvqa), [DUDE](https://huggingface.co/datasets/jordyvl/DUDE_loader), [DeepForm](https://forge.coreweave.com/wandb/stacey/deepform_v1/reports/DeepForm-Understand-Structured-Documents-at-Scale--VmlldzoyODQ3Njg), [FUNSD](https://guillaumejaume.github.io/FUNSD/), [SROIE](https://rrc.cvc.uab.es/?ch=13), [VRDU-Ad-Buy](https://github.com/google-research-datasets/vrdu), [VRDU-Registration-Form](https://github.com/google-research-datasets/vrdu).
 
 The Doc-CoB training dataset covers the following tasks:
 
