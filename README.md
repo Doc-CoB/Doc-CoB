@@ -24,7 +24,7 @@ The Doc-CoB training dataset covers the following tasks:
 | Task | Annotation File (Github) |Image Files (Hugging Face) | # Samples |
 | :--- |---:|---:|---:|
 | Box Recognition | `annotations/box_recognition.json` |`s1-images-*.parquet` |88,634|
-| Box Reasoning | `annotations/box_reasoning.json` |`s1-images-*.parquet` | |
+| Box Reasoning | `annotations/box_reasoning.json` |`s1-images-*.parquet` | 203,620|
 | Doc-CoB (S1: Key Box Selection) | `annotations/doc_cob_s1.json` | `s1-images-*.parquet` |61,528|
 | Doc-CoB (S2: Focused Answering) | `annotations/doc_cob_s2.json` | `s2-images-*.parquet` |58,629|
 
